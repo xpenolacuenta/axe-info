@@ -449,3 +449,32 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+/* ---------- Dépannage en direct ---------- */
+.btn-live { background: transparent; border-color: var(--violet-soft); color: #fff; gap: 8px; }
+.btn-live:hover, .btn-live:focus-visible { box-shadow: 0 0 18px rgba(139, 117, 255, .5); }
+.btn-live img { width: 22px; height: 22px; flex: none; }
+.nav-actions .btn-live { padding-block: 6px; }
+.live-item { display: none; }
+@media (min-width: 981px) and (max-width: 1240px) {
+  .nav-actions .btn-live span { display: none; }
+  .nav-actions .btn-live { padding: 0; width: 44px; height: 44px; }
+}
+@media (max-width: 980px) {
+  .live-item { display: block; padding: 12px 12px 0; }
+  .live-item .btn { width: 100%; }
+}
+@media (max-width: 560px) {
+  .nav-actions .btn-live span { display: none; }
+  .nav-actions .btn-live { padding: 0; width: 44px; height: 44px; }
+}
+.live-modal .panel { width: min(480px, 100%); padding: 38px 34px 28px; text-align: center; }
+.live-modal h2 { font-size: 1.6rem; }
+.live-picto { margin: 0 auto 18px; }
+.live-price { display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; margin: 22px 0 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: rgba(19, 21, 31, .6); font-size: .95rem; }
+.live-price strong { font-family: var(--font-title); font-size: 1.5rem; white-space: nowrap; }
+.live-go { width: 100%; }
+.live-safe { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 18px 0 0; font-size: .85rem; color: var(--muted); }
+.live-safe svg { width: 18px; height: 18px; color: var(--violet-soft); }
+@media (max-width: 560px) { .live-modal .panel { padding: 34px 22px 24px; } .live-modal h2 { font-size: 1.4rem; } }
+@media (min-width: 981px) and (max-width: 1060px) { .nav-links a { padding-inline: 9px; white-space: nowrap; } }
