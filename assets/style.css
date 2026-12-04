@@ -474,6 +474,8 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
 .live-price { display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; margin: 22px 0 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: rgba(19, 21, 31, .6); font-size: .95rem; }
 .live-price strong { font-family: var(--font-title); font-size: 1.5rem; white-space: nowrap; }
 .live-go { width: 100%; }
+.live-tv { width: 100%; margin-top: 12px; }
+.live-os { margin: 8px 0 0; font-size: .8rem; color: var(--muted); }
 .live-safe { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 18px 0 0; font-size: .85rem; color: var(--muted); }
 .live-safe svg { width: 18px; height: 18px; color: var(--violet-soft); }
 @media (max-width: 560px) { .live-modal .panel { padding: 34px 22px 24px; } .live-modal h2 { font-size: 1.4rem; } }
