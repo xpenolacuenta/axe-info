@@ -1,0 +1,21 @@
+# Axe Info
+
+> Magasin informatique, son et vidéo à Lannion (Côtes-d'Armor, Bretagne), ouvert depuis 2014. Vente de matériel neuf et d'occasion, réparation, installation chez les particuliers et les professionnels, location de sono et de lumière, dépannage à distance. Représentant exclusif de la marque Cabasse dans le Trégor.
+
+- Adresse : 14 rue Compagnie Roger Barbe, 22300 Lannion, France
+- Téléphone : 02 96 15 05 38 · E-mail : contact@axe-info.com
+- Horaires : du mardi au samedi, 10h-13h et 14h-18h30
+- Boutique en ligne : réservation uniquement, retrait et paiement au magasin (aucun paiement en ligne pour les articles)
+- Dépannage à distance : 30 € pour 0 à 30 minutes, payable en ligne par Stripe
+
+## Pages
+
+- [Accueil](https://axe-info.fr/) : services, marques distribuées, auditorium Hi-Fi, équipe, contact et demande de devis
+- [Boutique](https://axe-info.fr/boutique.html) : catalogue avec prix et disponibilité, à réserver pour un retrait au comptoir
+- [Pro et location de sono](https://axe-info.fr/pro.html) : location de sono et de lumière pour particuliers et professionnels, équipement des restaurants, bars, hôtels, médiathèques et entreprises
+- [Mentions légales](https://axe-info.fr/mentions-legales.html) : éditeur, hébergeur, données personnelles
+
+## Autres sites
+
+- [Espace Cabasse Lannion](https://www.cabasse-lannion.com/)
+- [Sono and Lights, location de sono](https://www.location-sono-lannion.com/)

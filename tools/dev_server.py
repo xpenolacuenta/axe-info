@@ -84,8 +84,48 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         if u.path.startswith("/data/") or u.path.endswith(".php") and u.path != "/api.php": return self.send_error(403)
+        if u.path in ("/boutique.html", "/boutique.php"): return self.boutique()
         if u.path == "/api.php": return self.api("GET", parse_qs(u.query).get("action", [""])[0])
         super().do_GET()
+
+    def boutique(self):
+        """Équivalent local de boutique.php : catalogue écrit dans la page."""
+        import html as H
+        page = open(os.path.join(ROOT, "boutique.html"), encoding="utf-8").read()
+        prods = [p for p in read("catalogue") if p.get("visible")]
+        prods.sort(key=lambda p: p.get("updated_at") or "", reverse=True)
+        prods.sort(key=lambda p: not p.get("featured"))
+        e = lambda v: H.escape(str(v or ""), quote=True)
+        prix = lambda n: f"{float(n):,.2f}".replace(",", " ").replace(".", ",") + " €"
+        plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+        cards, items = "", []
+        for i, p in enumerate(prods):
+            base, promo = float(p.get("price") or 0), float(p.get("promo_price") or 0)
+            enp = 0 < promo < base; fin = promo if enp else base
+            st = int(p.get("stock") or 0)
+            cls, txt = ("out", "Sur commande") if st <= 0 else (("low", f"Plus que {st} en stock") if st <= 2 else ("", "En stock"))
+            occ = p.get("condition") == "occasion"; img = p.get("image") or ""
+            b = (f'<span class="badge promo">-{round(100 - promo / base * 100)} %</span>' if enp else "") + ('<span class="badge used">Occasion</span>' if occ else "")
+            th = f'<div class="thumb "><img src="{e(img)}" alt="{e(p["name"])}" loading="lazy"></div>' if img else '<div class="thumb "><div class="noimg"></div></div>'
+            cards += (f'<article class="card product" data-id="{e(p["id"])}" tabindex="0"><div style="position:relative">{th}' + (f'<div class="badges">{b}</div>' if b else "") + '</div>'
+                      f'<div class="body"><span class="brandname">{e(p.get("brand") or p.get("category"))}</span><h3><a href="boutique.html?p={e(p["id"])}">{e(p["name"])}</a></h3>'
+                      f'<span class="stock {cls}">{txt}</span><div class="foot"><span class="price">' + (f"{prix(promo)}<s>{prix(base)}</s>" if enp else prix(base)) + '</span>'
+                      f'<button class="add-btn" data-add="{e(p["id"])}"' + (" disabled" if st <= 0 else "") + f' aria-label="Ajouter {e(p["name"])} à la réservation">{plus}</button></div></div></article>\n')
+            pr = {"@type": "Product", "name": p["name"], "url": "https://axe-info.fr/boutique.html?p=" + p["id"], "category": p.get("category", ""),
+                  "offers": {"@type": "Offer", "price": f"{fin:.2f}", "priceCurrency": "EUR", "availability": "https://schema.org/" + ("InStock" if st > 0 else "BackOrder"),
+                             "itemCondition": "https://schema.org/" + ("UsedCondition" if occ else "NewCondition"), "seller": {"@id": "https://axe-info.fr/#magasin"}}}
+            if p.get("brand"): pr["brand"] = {"@type": "Brand", "name": p["brand"]}
+            if p.get("description"): pr["description"] = p["description"][:500]
+            if img: pr["image"] = img if img.startswith("https://") else "https://axe-info.fr/" + img.lstrip("/")
+            items.append({"@type": "ListItem", "position": i + 1, "item": pr})
+        if prods:
+            ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": "Boutique Axe Info", "numberOfItems": len(items), "itemListElement": items}, ensure_ascii=False).replace("<", "\\u003C").replace(">", "\\u003E")
+            n = len(prods)
+            page = page.replace('<div class="products" id="products"><div class="empty">Chargement du catalogue…</div></div>', f'<div class="products" id="products">{cards}</div>')
+            page = page.replace('<div class="result-count" id="count"></div>', f'<div class="result-count" id="count">{n} produit{"s" if n > 1 else ""}</div>')
+            page = page.replace("</head>", f'<script type="application/ld+json">{ld}</script>\n</head>', 1)
+        b = page.encode()
+        self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
 
     def do_POST(self):
         u = urlparse(self.path)
