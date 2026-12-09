@@ -190,7 +190,7 @@ case 'reserve':
     send_mail($email, "Votre réservation $ref chez Axe Info",
         "Bonjour $first,\n\nNous avons bien reçu votre réservation $ref. Nous vous prévenons dès qu'elle est prête.\n"
         . "Elle est gardée {$CONFIG['hold_days']} jours au magasin. Le paiement se fait au comptoir lors du retrait.\n\n"
-        . strstr($txt, "- ") . "\nAxe Info\n14 rue Compagnie Roger Barbe, 22300 Lannion\n02 96 15 05 38\nDu mardi au samedi, 10h-13h et 14h-18h30\n");
+        . strstr($txt, "- ") . "\nAxe Info\n14 rue Compagnie Roger Barbe, 22300 Lannion\n02 96 15 05 38\nDu mardi au samedi, 10h-18h30\n");
     out(['ok' => true, 'reference' => $ref]);
 
 case 'contact':
@@ -297,7 +297,7 @@ case 'reservation_status':
         $c = $res['cur']['customer'];
         send_mail($c['email'], "Votre réservation {$res['cur']['reference']} est prête",
             "Bonjour {$c['first_name']},\n\nVotre réservation {$res['cur']['reference']} est prête ! Vous pouvez venir la retirer et la régler au comptoir.\n\n"
-            . "Axe Info, 14 rue Compagnie Roger Barbe, 22300 Lannion\nDu mardi au samedi, 10h-13h et 14h-18h30\n02 96 15 05 38\n");
+            . "Axe Info, 14 rue Compagnie Roger Barbe, 22300 Lannion\nDu mardi au samedi, 10h-18h30\n02 96 15 05 38\n");
     }
     out(['ok' => true]);
 

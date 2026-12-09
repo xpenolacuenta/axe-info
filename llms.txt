@@ -4,7 +4,7 @@
 
 - Adresse : 14 rue Compagnie Roger Barbe, 22300 Lannion, France
 - Téléphone : 02 96 15 05 38 · E-mail : contact@axe-info.com
-- Horaires : du mardi au samedi, 10h-13h et 14h-18h30
+- Horaires : du mardi au samedi, 10h-18h30
 - Boutique en ligne : réservation uniquement, retrait et paiement au magasin (aucun paiement en ligne pour les articles)
 - Dépannage à distance : 30 € pour 0 à 30 minutes, payable en ligne par Stripe
 

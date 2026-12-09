@@ -9,7 +9,7 @@
     email: "contact@axe-info.com",
     address: "14 rue Compagnie Roger Barbe",
     city: "22300 Lannion",
-    hours: ["Mardi → samedi", "10h00 – 13h00 · 14h00 – 18h30"],
+    hours: ["Mardi → samedi", "10h00 – 18h30"],
     facebook: "https://www.facebook.com/axe.info/",
     instagram: "https://www.instagram.com/axeinfo/",
   };
